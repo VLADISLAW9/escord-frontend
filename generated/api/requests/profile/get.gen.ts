@@ -7,14 +7,14 @@ import type {
   ProfileControllerGetProfileResponse
 } from '../../types.gen';
 
-import { instance } from '../../instance.gen';
+import { instance } from '../../../../src/utils/api/instance';
 
-export type GetApiProfileRequestParams = FetchesRequestParams<ProfileControllerGetProfileData>;
+export type GetProfileRequestParams = FetchesRequestParams<ProfileControllerGetProfileData>;
 
-export const getApiProfile = ({ config, headers }: GetApiProfileRequestParams = {}): Promise<
+export const getProfile = ({ config, headers }: GetProfileRequestParams = {}): Promise<
   ApicraftFetchesResponse<ProfileControllerGetProfileResponse>
 > =>
-  instance.call('GET', '/api/profile', {
+  instance.call('GET', '/profile', {
     headers,
     ...config
   });

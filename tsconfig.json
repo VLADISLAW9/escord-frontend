@@ -27,6 +27,7 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@/*": ["./src/*"],
+      "@/generated/*": ["./generated/*"],
       "@/app/*": ["./app/*"],
       "@/public/*": ["./public/*"]
     },

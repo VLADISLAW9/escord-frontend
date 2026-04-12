@@ -1,6 +1,4 @@
 {
-  "page.landing.button.openEscord": "Open Escord",
-
   "page.login.header.title": "Login",
   "page.login.input.password.placeholder": "Password",
   "page.login.input.email.placeholder": "Email",
@@ -14,5 +12,7 @@
   "page.register.input.username.placeholder": "Username",
   "page.register.input.email.placeholder": "Email",
   "page.register.button.createAccount": "Create Account",
-  "page.login.footer.alreadyHaveAnAccount": "Already have an account? Log in now!"
+  "page.register.input.lastName.placeholder": "Last Name",
+  "page.register.input.firstName.placeholder": "First Name",
+  "page.register.footer.alreadyHaveAnAccount": "Already have an account? Log in now!"
 }

@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import z from 'zod';
 
-import { postApiAuthSignin } from '../../../../generated/api';
+import { postAuthSignin } from '@/generated/api';
+import { ROUTES } from '@/utils/constants';
 
 const LoginFormSchema = z.object({
   email: z
@@ -20,18 +22,24 @@ const LoginFormSchema = z.object({
 type LoginFormValues = z.infer<typeof LoginFormSchema>;
 
 export const useLoginPage = () => {
+  const router = useRouter();
+
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(LoginFormSchema),
     defaultValues: { email: '', password: '' }
   });
 
   const onSubmit = loginForm.handleSubmit(async (data) => {
-    await postApiAuthSignin({
+    const postAuthSigninResponse = await postAuthSignin({
       body: {
         email: data.email,
         password: data.password
       }
     });
+
+    if (!postAuthSigninResponse.data.success) return;
+
+    router.push(ROUTES.MAIN);
   });
 
   return {

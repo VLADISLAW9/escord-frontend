@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { Controller } from 'react-hook-form';
 
 import { I18nText } from '@/components/i18n';
@@ -7,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Field, FieldError, FieldGroup } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
+import { ROUTES } from '@/utils/constants';
 import { useI18n } from '@/utils/context/i18n';
 
 import { useLoginPage } from './(hooks)';
@@ -51,12 +53,14 @@ const LoginPage = () => {
             control={form.control}
             name='password'
           />
-
           <Button className='w-full' loading={state.loading} size='lg' type='submit'>
             <I18nText path='page.login.button.continue' />
           </Button>
         </FieldGroup>
       </form>
+      <Link className='text-muted-foreground text-center text-sm' href={ROUTES.REGISTER}>
+        <I18nText path='page.login.footer.notAnAccount' />
+      </Link>
     </Card>
   );
 };

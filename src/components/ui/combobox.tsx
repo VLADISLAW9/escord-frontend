@@ -4,13 +4,13 @@ import { Combobox as ComboboxPrimitive } from '@base-ui/react';
 import { IconCheck, IconChevronDown, IconX } from '@tabler/icons-react';
 import * as React from 'react';
 
-import { Button } from '@/src/components/ui/button';
+import { Button } from '@/components/ui/button';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput
-} from '@/src/components/ui/input-group';
+} from '@/components/ui/input-group';
 import { cn } from '@/utils/lib';
 
 const Combobox = ComboboxPrimitive.Root;

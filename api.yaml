@@ -1,0 +1,177 @@
+openapi: 3.0.0
+paths:
+  /api/auth/signin:
+    post:
+      operationId: AuthController_signIn
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthSignInDto'
+      responses:
+        '200':
+          description: Авторизация пользователя прошла успешна
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSignInResponse'
+      summary: Авторизация пользователя
+      tags:
+        - Auth
+  /api/auth/signup:
+    post:
+      operationId: AuthController_signUp
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthSignUpDto'
+      responses:
+        '200':
+          description: Регистрация пользователя прошла успешна
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthSignUpResponse'
+      summary: Регистрация пользователя
+      tags:
+        - Auth
+  /api/profile:
+    get:
+      operationId: ProfileController_getProfile
+      parameters:
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        '200':
+          description: session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetProfileResponse'
+      security:
+        - bearer: []
+      summary: Получить сессию пользователя
+      tags:
+        - Profile
+info:
+  title: Escord
+  description: ''
+  version: '1.0'
+  contact: {}
+tags: []
+servers: []
+components:
+  schemas:
+    AuthSignInDto:
+      type: object
+      properties:
+        email:
+          type: string
+          description: Email учетной записи
+          example: Vlad
+        password:
+          type: string
+          description: Пароль учетной записи
+          example: 1234qwerty
+      required:
+        - email
+        - password
+    UserResponse:
+      type: object
+      properties: {}
+    AuthSignInResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: Request status
+        reason:
+          type: string
+          description: Error reason
+          nullable: true
+        user:
+          description: Пользователь
+          allOf:
+            - $ref: '#/components/schemas/UserResponse'
+      required:
+        - success
+        - user
+    AuthSignUpDto:
+      type: object
+      properties:
+        username:
+          type: string
+          description: Никнейм пользователя
+          example: Vladik2k
+        email:
+          type: string
+          description: Почта пользователя
+          example: vlad@gmail.com
+        password:
+          type: string
+          description: Пароль учетной записи
+          example: 1234qwerty
+        confirmPassword:
+          type: string
+          description: Подтверждение пароля учетной записи
+          example: 1234qwerty
+        firstName:
+          type: string
+          description: Имя пользователя
+          example: 1234qwerty
+        lastName:
+          type: string
+          description: Фамилия пользователя
+          example: 1234qwerty
+      required:
+        - username
+        - email
+        - password
+        - confirmPassword
+        - firstName
+        - lastName
+    AuthSignUpResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: Request status
+        reason:
+          type: string
+          description: Error reason
+          nullable: true
+        user:
+          description: Пользователь
+          allOf:
+            - $ref: '#/components/schemas/UserResponse'
+      required:
+        - success
+        - user
+    GetProfileResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: Request status
+        reason:
+          type: string
+          description: Error reason
+          nullable: true
+        user:
+          description: Пользователь
+          allOf:
+            - $ref: '#/components/schemas/UserResponse'
+        accessToken:
+          type: string
+          description: Токен доступа
+      required:
+        - success
+        - user
+        - accessToken

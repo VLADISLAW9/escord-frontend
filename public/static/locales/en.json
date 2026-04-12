@@ -3,7 +3,7 @@
 
   "page.login.header.title": "Login",
   "page.login.input.password.placeholder": "Password",
-  "page.login.input.username.placeholder": "Username",
+  "page.login.input.email.placeholder": "Email",
   "page.login.button.continue": "Continue",
   "page.login.button.continueWithGoogle": "Continue with Google",
   "page.login.footer.notAnAccount": "Don't have an account? Sign up now!",
@@ -12,7 +12,7 @@
   "page.register.input.password.placeholder": "Password",
   "page.register.input.confirmPassword.placeholder": "Confirm Password",
   "page.register.input.username.placeholder": "Username",
-  "page.register.input.email.placeholder": "E-mail",
+  "page.register.input.email.placeholder": "Email",
   "page.register.button.createAccount": "Create Account",
   "page.login.footer.alreadyHaveAnAccount": "Already have an account? Log in now!"
 }
